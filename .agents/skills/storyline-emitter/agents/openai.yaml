@@ -1,0 +1,4 @@
+interface:
+  display_name: "Storyline Skeleton Emitter"
+  short_description: "Maintain a live delivery Skeleton for oversight"
+  default_prompt: "Use $storyline-emitter to declare and evolve a concise delivery Skeleton while completing this task."

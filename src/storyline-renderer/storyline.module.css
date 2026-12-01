@@ -1,0 +1,2143 @@
+.experience {
+  --ink: #303936;
+  --muted: #73807c;
+  --line: #d9dbd4;
+  --surface: #fffdf8;
+  --teal: #2d7e74;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--topbar-height, 58px) minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+/* Closed, the operator bar takes no row at all rather than an empty strip. */
+.experience[data-dev-controls="false"] { --topbar-height: 0px; }
+.experience[data-dev-controls="false"] > .topbar {
+  height: 0;
+  overflow: hidden;
+  border-bottom: 0;
+  visibility: hidden;
+}
+.devToggle {
+  width: 22px;
+  height: 22px;
+  position: absolute;
+  z-index: 60;
+  top: 6px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #a8b2ad;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  opacity: .5;
+}
+.devToggle:hover,
+.devToggle[aria-expanded="true"] {
+  border-color: var(--line);
+  color: #5c6c67;
+  background: var(--surface);
+  opacity: 1;
+}
+
+.topbar,
+.run,
+.controls,
+.segmented,
+.connection,
+.replayControls,
+.activityPanel header {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  box-sizing: border-box;
+  height: 58px;
+  position: relative;
+  z-index: 40;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 253 248 / 94%);
+  backdrop-filter: blur(14px);
+}
+
+.run { align-items: flex-start; flex-direction: column; line-height: 1.05; }
+.run small { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.run { min-width: 0; flex: 1; }
+.run strong {
+  max-width: 320px;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.controls { gap: 10px; }
+.connection { gap: 6px; color: var(--muted); font-size: 12px; }
+.connection i { width: 7px; height: 7px; border-radius: 50%; background: #aaa; }
+.connection[data-state="connected"] i { background: #2d9586; }
+.connection[data-state="connecting"] i { background: #c58c38; }
+.connection[data-state="error"] i,
+.connection[data-state="disconnected"] i { background: #c66b70; }
+
+.segmented {
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f6f3eb;
+}
+.segmented button {
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+.segmented button.active {
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 1px 3px rgb(49 60 55 / 10%);
+}
+.segmented button:disabled { cursor: not-allowed; opacity: .35; }
+
+.replayControls {
+  min-width: 250px;
+  gap: 7px;
+}
+.replayPlay,
+.replayRate select {
+  box-sizing: border-box;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+  font-size: 11px;
+}
+.replayPlay {
+  min-width: 43px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+.replayPlay:disabled { cursor: not-allowed; opacity: .45; }
+.replayControls input[type="range"] {
+  width: 110px;
+  accent-color: #2d7e74;
+}
+.replayPosition {
+  min-width: 40px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}
+.replayRate select {
+  padding: 0 5px;
+  cursor: pointer;
+}
+.visuallyHidden {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.workspace {
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--context-width) minmax(0, 1fr) var(--files-width);
+  overflow: hidden;
+}
+
+.contextPane {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background: #fff;
+}
+.contextResizeHandle {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  right: -5px;
+  bottom: 0;
+  width: 10px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.contextResizeHandle::after {
+  position: absolute;
+  top: 45%;
+  left: 4px;
+  width: 2px;
+  height: 44px;
+  border-radius: 999px;
+  background: #aebdb8;
+  content: "";
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.contextResizeHandle:hover::after { opacity: 1; }
+
+.promptPanel {
+  padding: 15px 17px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+/* The four panes are the interface's top-level structure, so their names carry
+   the one accent that says "this is where you are". */
+.paneTitle {
+  width: fit-content;
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #235f56;
+  background: #e2efea;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.promptText {
+  max-height: 190px;
+  margin-top: 9px;
+  overflow: auto;
+  color: #39433f;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.activityPanel {
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  overflow: hidden;
+}
+.activityPanel header {
+  justify-content: space-between;
+  padding: 13px 17px 9px;
+}
+.activityPanel header strong { display: block; margin-top: 3px; font-size: 13px; }
+.activityMeta {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex-direction: column;
+}
+.activityMeta > span {
+  padding: 3px 6px;
+  border-radius: 999px;
+  color: #66756f;
+  background: #e6e9e3;
+  font-size: 10px;
+}
+.activityMeta > span:last-child:not(:first-child) {
+  color: #896221;
+  background: #f1e6cc;
+}
+.traceScopeButton {
+  padding: 3px 7px;
+  border: 1px solid #9ccbc3;
+  border-radius: 999px;
+  color: #276f66;
+  background: #f4fbf9;
+  font: 700 10px/1.2 inherit;
+  cursor: pointer;
+}
+.traceScopeButton:hover { background: #e3f4ef; }
+.activityList {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 0 9px 14px;
+  overscroll-behavior: contain;
+}
+/* The log reads as a terminal transcript: a glyph gutter, an equal-width face,
+   and no rule between the lines — the glyph column is what separates them. */
+.activityList article {
+  display: grid;
+  grid-template-columns: 11px minmax(0, 1fr);
+  gap: 7px;
+  padding: 3px 6px;
+  border-bottom: 0;
+}
+.activityList article[data-routine="true"] { opacity: .62; }
+/* The assistant speaking is not another log line. It used to stand out by
+   weight alone, against 12px grey rows; the log's equal-width face closed that
+   gap, so the message now says so with a panel and an accent edge. */
+.activityList article[data-kind="agent_message"] {
+  margin: 5px -4px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: #eaf4f0;
+  box-shadow: inset 3px 0 #37877b;
+}
+.activityList article[data-kind="agent_message"] > i { color: #37877b; }
+/* The assistant's own words stay in the reading face; only the tool lines
+   took the log's equal-width one. (Longhands, not the `font` shorthand: it
+   has no way to say "inherit the family".) */
+.activityList article[data-kind="agent_message"] .traceToggle span {
+  color: #293d38;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 560;
+  line-height: 1.42;
+  -webkit-line-clamp: 6;
+}
+.activityList article[data-final-answer="true"] { padding-block: 12px; }
+.traceFinalAnswer > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #36786e;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.traceMarkdown {
+  overflow: visible;
+  color: #293d38;
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.activityList .traceMarkdown p {
+  display: block;
+  margin: 0 0 10px;
+  overflow: visible;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  -webkit-line-clamp: unset;
+}
+.activityList .traceMarkdown p:last-child { margin-bottom: 0; }
+.traceMarkdown h4 {
+  margin: 13px 0 6px;
+  color: #243a35;
+  font-size: 13px;
+}
+.traceMarkdown ul,
+.traceMarkdown ol {
+  margin: 7px 0 11px;
+  padding-left: 20px;
+}
+.traceMarkdown li { margin: 5px 0; padding-left: 2px; }
+.traceMarkdown a { color: #24776b; text-decoration: underline; text-underline-offset: 2px; }
+.traceMarkdown code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #ddeae6;
+  font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.traceMarkdown pre {
+  margin: 8px 0 11px;
+  overflow: auto;
+  padding: 9px;
+  border-radius: 6px;
+  background: #dde7e3;
+}
+.traceMarkdown pre code { padding: 0; background: transparent; }
+
+.activityList article[data-highlight="direct"] {
+  border-color: #78bdb2;
+  border-radius: 8px;
+  background: #e7f6f2;
+  box-shadow: inset 3px 0 #2f8d7f;
+}
+.activityList article[data-highlight="inherited"] {
+  border-radius: 8px;
+  background: #f0f6ef;
+  box-shadow: inset 3px 0 #91aa8f;
+}
+.activityList article > i {
+  color: #9aada8;
+  font: 700 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-style: normal;
+  text-align: center;
+}
+.activityList article > i[data-glyph="landed"] { color: #45886d; }
+.activityList article > i[data-glyph="problem"] { color: #bd626a; }
+.activityList p {
+  margin: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  color: #4d5955;
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.activityList small { display: block; margin-top: 4px; color: #969e9a; font-size: 10px; }
+.traceToggle {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.traceToggle span {
+  overflow: hidden;
+  display: -webkit-box;
+  overflow-wrap: anywhere;
+  color: #4d5955;
+  font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.traceToggle[aria-expanded="true"] span {
+  display: block;
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+}
+/* The expander is a quiet affordance beside the line, not a second glyph
+   competing with the one in the gutter. */
+.traceToggle b {
+  flex: none;
+  color: #a8b5b1;
+  font: 700 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.traceToggle:hover b { color: var(--teal); }
+.traceDetails {
+  margin-top: 8px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 72%);
+}
+.traceDetails dl { margin: 0; }
+.traceDetails dl > div { margin-top: 5px; }
+.traceDetails dl > div:first-child { margin-top: 0; }
+.traceDetails dt { color: #70807b; font-size: 9px; font-weight: 750; text-transform: uppercase; }
+.traceDetails dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+  color: #39433f;
+  font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+}
+.traceDetails .traceTechnical {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #e1e6e3;
+}
+.traceDetails .traceTechnical dt,
+.traceDetails .traceTechnical dd { color: #89938f; }
+
+.filesPane {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+  background: #fff;
+}
+.filesPane > header {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--line);
+}
+/* Closed, the pane is a tab: the workspace stays one click away without taking
+   a column of every screen. */
+.filesPane[data-open="false"] {
+  grid-template-rows: minmax(0, 1fr);
+  border-left: 1px solid var(--line);
+}
+.filesTab {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 14px 0;
+  border: 0;
+  color: #4d5c57;
+  background: #fbfbf8;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+.filesTab:hover { color: #235f56; background: #f2f6f3; }
+/* Evidence a reader just focused reaches a file behind this tab. */
+.filesTabCue {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #2f8d7f;
+}
+.filesClose {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #8b968f;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.filesClose:hover { border-color: var(--line); color: #4d5c57; background: var(--surface); }
+.filesPane > header strong { display: block; margin-top: 3px; font-size: 15px; }
+.filesPane > header > span {
+  padding: 3px 6px;
+  border-radius: 999px;
+  color: #66756f;
+  background: #e6e9e3;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.filesResizeHandle {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: -5px;
+  bottom: 0;
+  width: 10px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.fileTree { min-height: 0; overflow: auto; padding: 8px 5px 14px; overscroll-behavior: contain; }
+.fileDirectory > button {
+  width: 100%;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-block: 4px;
+  padding-right: 7px;
+  border: 0;
+  border-radius: 6px;
+  color: #46524e;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.fileDirectory > button:hover { background: #eeefe9; }
+.fileDirectory > button span { width: 10px; color: #81908b; }
+.fileDirectory > button b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileRow {
+  min-height: 27px;
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  padding-block: 4px;
+  padding-right: 7px;
+  border: 0;
+  border-radius: 6px;
+  color: #52605b;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.fileRow:hover { background: #eeefe9; }
+.fileIcon {
+  width: 8px;
+  height: 10px;
+  position: relative;
+  border: 1px solid #82938d;
+  border-radius: 1px;
+  background: #fff;
+}
+.fileIcon::after {
+  width: 3px;
+  height: 3px;
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  content: "";
+  border-bottom: 1px solid #82938d;
+  border-left: 1px solid #82938d;
+  background: #f5f4ef;
+}
+.fileRow > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileRow > small { color: #8b9692; font-size: 11px; font-weight: 800; }
+.fileRow[data-state="deleted"] { color: #8f7779; text-decoration: line-through; opacity: .78; }
+.fileRow[data-highlight="direct"] { color: #205f57; background: #dff3ee; box-shadow: inset 3px 0 #2f8d7f; }
+.fileRow[data-highlight="inherited"] { color: #536b51; background: #edf4eb; box-shadow: inset 3px 0 #91aa8f; }
+.fileLegend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  color: #6d7974;
+  font-size: 11px;
+}
+.filePreviewDialog { width: min(980px, 94vw); }
+.filePreviewDialog > header small { color: #7c8984; font-size: 10px; }
+.fileTextPreview {
+  min-height: 180px;
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid #d8ddd8;
+  border-radius: 9px;
+  background: #f7f7f3;
+}
+.fileTextPreview pre {
+  margin: 0;
+  padding: 14px;
+  color: #27332f;
+  font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  tab-size: 2;
+  white-space: pre;
+}
+.fileTextPreview p { margin: 0; padding: 18px; color: #78837f; font-size: 12px; }
+/* Rendered markdown, tables, charts and pages read as documents, not as
+   monospace dumps, so they get document padding and a paper ground. */
+.fileTextPreview[data-rendered="true"] { padding: 20px 24px; background: white; }
+.fileTextPreview[data-rendered="true"] p {
+  padding: 0;
+  color: #2b3733;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.fileTextPreview .traceMarkdown { font-size: 14px; line-height: 1.55; }
+.fileTextPreview .traceMarkdown h4 { margin: 18px 0 6px; font-size: 15px; }
+.fileTextPreview .traceMarkdown li { margin: 3px 0; }
+.filePagePreview {
+  width: 100%;
+  height: min(66vh, 720px);
+  display: block;
+  border: 0;
+  background: white;
+}
+.rawTextToggle {
+  margin-left: auto;
+  padding: 5px 9px;
+  border: 1px solid #ccd5d0;
+  border-radius: 7px;
+  color: #365e56;
+  background: #f1f5f2;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.rawTextToggle[aria-pressed="true"] { border-color: #4d9186; background: #e2ede9; }
+.markdownTable { max-width: 100%; margin: 12px 0; overflow-x: auto; }
+.markdownTable table { border-collapse: collapse; font-size: 13px; }
+.markdownTable th,
+.markdownTable td {
+  padding: 5px 10px;
+  border: 1px solid #dfe4de;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.markdownTable th { background: #f2f5f1; font-weight: 700; }
+.previewTruncated { margin: -4px 2px 0; color: #8a672c; font-size: 10px; }
+.fileLegend span { display: flex; align-items: center; gap: 4px; }
+.fileLegend i { width: 7px; height: 7px; border-radius: 2px; background: #2f8d7f; }
+.fileLegend span[data-highlight="inherited"] i { background: #91aa8f; }
+
+.storyPane {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+}
+.sourceNotice {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 18px;
+  color: #8d454b;
+  background: #fae8e8;
+  font-size: 12px;
+}
+.cardTitle {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+/* Marks the statement as the latest of several, and opens the rest of them. */
+.revisionToggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid #d7ddd7;
+  border-radius: 7px;
+  background: #fffdf8;
+  cursor: pointer;
+  font: inherit;
+}
+.revisionToggle:hover { border-color: #9dbab3; background: #f2f7f4; }
+.revisionToggle[data-open="true"] { border-color: #4d9186; background: #edf5f1; }
+.revisionToggle i { font-style: normal; color: #6b7975; font-size: 9px; }
+.entityCode {
+  color: #50756e;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .09em;
+}
+/* The way into a captured page the card cannot usefully miniaturise. */
+.previewButton {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  margin-top: 9px;
+  border: 1px solid #ccd5d0;
+  border-radius: 7px;
+  color: #365e56;
+  background: #f1f5f2;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.previewButton {
+  padding: 6px 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+}
+.previewButton:hover { border-color: #4d9186; background: #e8f2ee; }
+.evidenceFocusButton {
+  width: auto;
+  min-height: 24px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #4a6b64;
+  background: #eef2ef;
+  cursor: pointer;
+  font: 650 11.5px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  transition: color .16s ease, background .16s ease;
+}
+.evidenceFocusButton:hover,
+.evidenceFocusButton:focus-visible {
+  border-color: #347f73;
+  background: #e8f3ef;
+}
+.evidenceFocusButton[data-active="true"] {
+  border-color: #2f8074;
+  color: #fff;
+  background: #397f74;
+  box-shadow: 0 0 0 3px rgb(57 127 116 / 16%);
+}
+.previewBackdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgb(35 42 39 / 38%);
+  backdrop-filter: blur(2px);
+}
+.previewDialog {
+  display: flex;
+  width: min(900px, 92vw);
+  max-height: min(760px, 88vh);
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #cbd2cd;
+  border-radius: 14px;
+  background: #fbfaf5;
+  box-shadow: 0 24px 64px rgb(28 35 32 / 25%);
+}
+.previewDialog > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.previewDialog > header div { display: grid; gap: 3px; }
+.previewDialog > header span { color: #50756e; font-size: 10px; font-weight: 850; letter-spacing: .08em; }
+.previewDialog > header strong { font-size: 17px; }
+/* Which version is on screen. Without it an older table reads as the current
+   one contradicting the card that opened it. */
+.previewVersionNote {
+  width: fit-content;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border: 1px solid #cbd8d2;
+  border-radius: 999px;
+  color: #35625a;
+  background: #eaf3ef;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.previewDialog > header button {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid #d0d4d0;
+  border-radius: 50%;
+  color: #53605b;
+  background: #f5f4ef;
+  cursor: pointer;
+  font-size: 19px;
+}
+/* The raw-text escape is a labelled control, not the round close button the
+   rule above shapes. */
+.previewDialog > header button.rawTextToggle {
+  width: auto;
+  height: auto;
+  margin-left: auto;
+  border-radius: 7px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.previewContent {
+  min-height: 160px;
+  overflow: auto;
+  border: 1px solid #dfdfd7;
+  border-radius: 10px;
+  background: #f5f3ec;
+}
+
+.inlineRepresentation {
+  /* Matches the card's new proportions: the preview is roughly half as tall as
+     the card is wide instead of a letterbox strip. Pictures and plots fill it;
+     anything taller than it scrolls inside it rather than being cut off. */
+  display: block;
+  width: 100%;
+  height: 200px;
+  padding: 0;
+  margin-top: 12px;
+  overflow: auto;
+  border: 1px solid #dfdfd7;
+  border-radius: 10px;
+  background: #f5f3ec;
+  /* It is the way into the full table or chart, not a picture of one. */
+  cursor: zoom-in;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.inlineRepresentation:hover,
+.inlineRepresentation:focus-visible { border-color: #9ebdb6; background: #f0eee5; }
+/* A file list and a short table have nothing to fill a frame with, so they keep
+   their own height; pictures, plots and previews scale to fill theirs. */
+.inlineRepresentation[data-kind="file_set"],
+.inlineRepresentation[data-kind="web_preview"],
+.inlineRepresentation[data-kind="table"] { height: auto; max-height: 200px; }
+/* Draws its own controls, so the frame is a container rather than a way in:
+   no zoom cursor, no hover lift, and no fixed height to leave empty around a
+   single ‘Open the web page’ button. */
+.inlineRepresentation[data-passive="true"] {
+  height: auto;
+  padding: 8px;
+  cursor: default;
+}
+.inlineRepresentation[data-passive="true"]:hover { border-color: #dfdfd7; background: #f5f3ec; }
+
+.tablePreview {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: #f5f3ec;
+}
+.tablePreview table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tablePreview th,
+.tablePreview td {
+  max-width: 110px;
+  padding: 5px 6px;
+  overflow: hidden;
+  border-bottom: 1px solid #dfded7;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tablePreview th:first-child,
+.tablePreview td:first-child { text-align: left; }
+.tablePreview th { position: sticky; top: 0; color: #61726d; background: #ebe9e1; }
+.plotPreview { width: 100%; height: 100%; display: block; }
+.plotPreview line { stroke: #aeb9b5; stroke-width: 1; }
+.plotPreview rect { fill: #2f8e83; opacity: .78; }
+.plotPreview polyline {
+  fill: none;
+  stroke: #2f8e83;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pipeline { display: flex; gap: 4px; height: 100%; padding: 7px; overflow: auto; }
+.pipeline > div {
+  min-width: 58px;
+  flex: 1 1 0;
+  padding: 6px;
+  border-radius: 6px;
+  background: #e7ece8;
+}
+.pipeline span { color: #5d7e77; font-size: 12px; font-weight: 800; }
+.pipeline p { margin: 3px 0 0; color: #46534f; font-size: 12.5px; line-height: 1.3; }
+.uiSurface {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px;
+}
+.uiSurface[data-layout="stack"] { grid-template-columns: 1fr; }
+.uiSurface > div {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #d8ddd8;
+  border-radius: 5px;
+  background: white;
+}
+.uiSurface i { width: 6px; height: 6px; border-radius: 2px; background: #92aba4; }
+.uiSurface span { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.fileCloud {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.fileCloud span,
+.fileCloud button {
+  max-width: min(220px, 100%);
+  padding: 3px 6px;
+  border: 1px solid #d2d9d3;
+  border-radius: 5px;
+  overflow: hidden;
+  color: #49635d;
+  background: #fffdf8;
+  font-family: inherit;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Each name opens the captured file rather than merely mentioning it. */
+.fileCloud button {
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+.fileCloud button:hover { border-color: #4d9186; background: #eef5f1; }
+.previewCompact,
+.previewFull { width: 100%; border: 0; background: white; }
+/* Only reached when no captured page is available to open: a card-sized
+   picture of a live host, at half scale because at a quarter its text is an
+   unreadable smudge. It stays inert on purpose — a click landing inside a
+   miniature iframe would go nowhere the reader intended. */
+.previewCompact {
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  transform: scale(.5);
+  transform-origin: top left;
+}
+.previewFull { height: 240px; }
+.imagePreview { width: 100%; height: 100%; object-fit: contain; background: #f5f3ec; }
+.diffPreview {
+  max-height: 220px;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  color: #39423f;
+  background: #f1f0ea;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+.emptyState {
+  grid-row: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.emptyState > span { width: 18px; height: 18px; border: 1px solid #9cc4bc; border-radius: 50%; }
+.emptyState h2 { margin: 12px 0 5px; font-size: 18px; }
+.emptyState p,
+.muted { margin: 0; color: var(--muted); font-size: 11px; }
+
+/* Fixed-window summary baseline: agent-reported Todo plus immutable activity cards. */
+.baselineBoard {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+}
+.baselineTodo {
+  width: min(960px, calc(100% - 48px));
+  flex: none;
+  margin: 0 auto;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #c6d1cb;
+}
+.baselineTodo ol { margin: 0; padding: 0; list-style: none; }
+/* One line per item. A six-slot todo at the old 54px row height took a third
+   of the pane before a single summary was visible, which is the opposite of
+   what a fixed header is for. */
+.baselineTodo li {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid #e2e2dc;
+}
+.baselineTodo li:last-child { border-bottom: 0; }
+.baselineTodoOrdinal {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9fc5bd;
+  border-radius: 50%;
+  color: #397b71;
+  font-size: 10.5px;
+  font-weight: 850;
+}
+.baselineTodo li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.baselineTodo li strong { color: #34413d; font-size: 14px; line-height: 1.35; }
+.baselineTodo li p {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+  color: #7d8783;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.baselineTodo li p i {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: white;
+  background: #8da39d;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 850;
+}
+.baselineTodo li[data-status="in_progress"] p i { background: #b88331; }
+.baselineTodo li[data-status="claimed_done"] p i { background: #338c7f; }
+.baselineTodo li[data-status="blocked"] p i,
+.baselineTodo li[data-status="abandoned"] p i { background: #b75f68; }
+.baselineTodo > .muted { padding: 18px 0; }
+.baselineSummaries {
+  min-height: 0;
+  flex: 1;
+  margin-top: 18px;
+  overflow-y: auto;
+  padding-bottom: 48px;
+  overscroll-behavior: contain;
+}
+.baselineSummaryList {
+  position: relative;
+  width: min(960px, calc(100% - 48px));
+  display: grid;
+  gap: 16px;
+  margin: 0 auto;
+  padding-left: 26px;
+}
+/* The same continuous timeline the WOT board wears: one node per summary
+   block, so the time order and the scroll both read at the margin. */
+.baselineSummaryList::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #cfdcd7;
+}
+.baselineSummaryList > article {
+  position: relative;
+  padding: 13px 20px;
+  border: 1px solid #d5d8d2;
+  border-radius: 10px;
+  background: #fffefa;
+}
+.baselineSummaryList > article::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #397b71;
+  border-radius: 50%;
+  background: #fff;
+}
+.baselineSummaryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  color: #65716d;
+  font-size: 11px;
+}
+.baselineSummaryHeader strong {
+  color: #397b71;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.baselineSummaryProse {
+  margin: 0;
+  color: #43504c;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.baselineSummarySentence { display: inline; }
+.baselineEvidenceButton {
+  display: inline;
+  margin: 0 1px;
+  padding: 1px 3px;
+  border: 0;
+  border-radius: 4px;
+  color: #2b7067;
+  background: #edf5f2;
+  font: 700 13px/1.2 inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.baselineEvidenceButton:hover { background: #dcece7; text-decoration: underline; }
+.baselineEvidenceButton[aria-pressed="true"] { color: #1d5f56; background: #d5eae4; text-decoration: underline; }
+.baselineEmpty {
+  padding: 36px 18px;
+  color: #71807b;
+  text-align: center;
+}
+.baselineEmpty strong { color: #53615c; font-size: 15px; }
+
+button:focus-visible,
+[role="button"]:focus-visible { outline: 2px solid #428f84; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+
+@media (max-width: 1120px) {
+  .workspace { grid-template-columns: minmax(280px, var(--context-width)) minmax(0, 1fr) minmax(180px, var(--files-width)); }
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    overflow: auto;
+    grid-template-columns: minmax(280px, 34%) minmax(520px, 1fr);
+    grid-template-rows: minmax(620px, 1fr) 260px;
+  }
+  .filesPane { grid-column: 1 / -1; border-top: 1px solid var(--line); border-left: 0; }
+  .filesResizeHandle { display: none; }
+}
+
+@media (max-width: 700px) {
+  .experience {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: 58px auto;
+    overflow: visible;
+  }
+  .topbar { gap: 10px; }
+  .run,
+  .connection { display: none; }
+  .replayControls { min-width: 0; }
+  .replayControls input[type="range"],
+  .replayPosition { display: none; }
+  .workspace {
+    height: auto;
+    min-height: calc(100vh - 58px);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 260px;
+    overflow: visible;
+  }
+  .contextPane {
+    max-height: 280px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .activityPanel { grid-column: 1 / -1; max-height: 130px; }
+  .contextResizeHandle { display: none; }
+  .storyPane { min-height: 680px; }
+  .filesPane { grid-column: 1; }
+}
+
+/* WOT — the working objects timeline: the activity summaries' chronology
+   carrying the storyline's Outcome and Rationale cards. */
+.wotBoard {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+}
+/* The todo rows double as slot filters, so each row is one button. */
+.baselineTodo[data-wot="true"] li { display: block; padding: 0; }
+.wotTodoButton {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.wotTodoButton:hover { background: #f4f7f4; }
+.wotTodoButton[data-filtered="true"] {
+  background: #e4f0ea;
+  box-shadow: inset 0 0 0 1px #4d9186;
+}
+.wotTodoBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.wotTodoBody strong { color: #34413d; font-size: 14px; line-height: 1.35; }
+.wotTodoBody > span {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #7d8783;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.wotTodoBody i {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: white;
+  background: #8da39d;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 850;
+}
+.baselineTodo[data-wot="true"] li[data-status="in_progress"] .wotTodoBody i { background: #b88331; }
+.baselineTodo[data-wot="true"] li[data-status="claimed_done"] .wotTodoBody i { background: #338c7f; }
+.baselineTodo[data-wot="true"] li[data-status="blocked"] .wotTodoBody i,
+.baselineTodo[data-wot="true"] li[data-status="abandoned"] .wotTodoBody i { background: #b75f68; }
+
+.wotPeriods {
+  min-height: 0;
+  flex: 1;
+  margin-top: 14px;
+  overflow-y: auto;
+  padding-bottom: 48px;
+  overscroll-behavior: contain;
+}
+.wotPeriodList {
+  position: relative;
+  width: min(1040px, calc(100% - 48px));
+  display: grid;
+  gap: 0;
+  margin: 0 auto;
+  padding-left: 26px;
+}
+/* A continuous timeline runs the whole scroll, one node per window, so the
+   sequence — and the fact that there is more above — reads at the margin. */
+.wotPeriodList::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #cfdcd7;
+}
+/* One section per window, hanging off the spine by its node. */
+.wotPeriod { position: relative; padding: 0 0 30px; }
+.wotPeriod::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #397b71;
+  border-radius: 50%;
+  background: #fff;
+}
+.wotPeriodBody {
+  min-width: 0;
+  padding: 12px 18px 16px;
+  border: 1px solid #d5d8d2;
+  border-left: 4px solid #397b71;
+  border-radius: 10px;
+  background: #fff;
+}
+.wotPeriodHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.wotPeriodHeading em { color: #9aa5a0; font-size: 11px; font-style: italic; }
+
+.wotSlotRow { margin-top: 12px; }
+.wotSlotRow:first-child { margin-top: 0; }
+/* One card per row: every card runs the full width, so lengths stay uniform
+   and the preview can sit beside the statement instead of under it. */
+.wotCardRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+/* The stage is just the card: its connections are written out inside it. */
+.wotStage { position: relative; }
+
+.wotCard {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid #cfd3cc;
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: 0 4px 14px rgb(55 64 60 / 6%);
+  container: wot-card / inline-size;
+}
+/* Statement and preview share the row when the card has a picture to show —
+   but only while the card is wide enough that the statement keeps a real
+   column; in a narrow card the preview drops below the text again. */
+.wotCardBody[data-side-preview="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+  gap: 14px;
+  align-items: start;
+}
+.wotCardBody[data-side-preview="true"] .inlineRepresentation {
+  height: 170px;
+  margin-top: 7px;
+}
+.wotCardBody[data-side-preview="true"] .inlineRepresentation[data-kind="file_set"],
+.wotCardBody[data-side-preview="true"] .inlineRepresentation[data-kind="web_preview"],
+.wotCardBody[data-side-preview="true"] .inlineRepresentation[data-kind="table"] {
+  height: auto;
+  max-height: 190px;
+}
+@container wot-card (max-width: 470px) {
+  .wotCardBody[data-side-preview="true"] { grid-template-columns: minmax(0, 1fr); }
+  .wotCardBody[data-side-preview="true"] .inlineRepresentation { margin-top: 12px; }
+}
+.wotCard[data-kind="rationale"] { background: #f5f8f4; box-shadow: none; }
+.wotCard[data-status="needs_attention"] { border-color: #d49ba0; }
+.wotCard[data-status="superseded"] { opacity: .78; }
+.wotCard[data-selected="true"] {
+  border-color: #378c80;
+  box-shadow: 0 0 0 1px #378c80, 0 8px 22px rgb(55 64 60 / 10%);
+}
+
+/* Reasoning is easy to overlook as a bare line between cards, so an opened
+   rationale gets a tinted box of its own. */
+.wotRationaleBox {
+  margin-bottom: 10px;
+  padding: 10px 14px 11px;
+  border: 1px solid #c9dccf;
+  border-radius: 8px;
+  background: #f2f7f2;
+}
+/* One rationale is one running line: sentence and chips all in the text flow
+   with no breaks of their own, and a rule between neighbours. */
+.wotRationale + .wotRationale {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid #d9e5db;
+}
+.wotRationaleLine {
+  display: block;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.wotRationaleStatement {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #33403c;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.wotRationaleLine .evidenceFocusButton {
+  display: inline;
+  min-height: 0;
+  margin-left: 8px;
+  padding: 1px 6px;
+  vertical-align: baseline;
+}
+.wotRationaleLine .revisionToggle {
+  display: inline-flex;
+  margin-left: 8px;
+  vertical-align: baseline;
+}
+
+/* The jump from a superseded entry to the version that replaced it. */
+.wotJumpLatest {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px solid #cfe0d8;
+  border-radius: 6px;
+  color: #2f5f56;
+  background: #eaf3ee;
+  cursor: pointer;
+  font: 750 11px/1.5 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.wotJumpLatest:hover { border-color: #3f8d81; background: #d9ebe2; }
+
+/* "o—o—●": the result's whole life in one line, the filled dots being the
+   revisions this window saw. The line is a button that folds the version list. */
+.wotVersionDots {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 0;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.wotVersionDots:hover { background: #eef4f0; }
+.wotVersionDots[aria-expanded="true"] { background: #dfeee7; }
+.wotVersionDots i {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 2px solid #7fa79e;
+  border-radius: 50%;
+  background: #fff;
+  box-sizing: border-box;
+}
+.wotVersionDots i + i { margin-left: 13px; }
+.wotVersionDots i + i::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 13px;
+  height: 0;
+  border-top: 2px solid #b5ccc4;
+  transform: translateY(-50%);
+}
+.wotVersionDots i[data-here="true"] {
+  border-color: #2d9586;
+  background: #2d9586;
+}
+/* The update marker reads at the same size as the title it stands beside —
+   a rewritten result should be as loud as the result itself. */
+.wotVersionDots span {
+  margin-left: 8px;
+  color: #9a5b1f;
+  font-size: 15.5px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.wotCardHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
+}
+/* The title keeps its natural width, so the version tag stands right after
+   the words instead of drifting to the card's far corner. */
+.wotCardHeader .cardTitle { flex: 0 1 auto; }
+.wotCardHeader .cardTitle strong { flex: 0 1 auto; font-size: 15.5px; }
+/* A version tag: which version of the result a line refers to. */
+.wotVersionBadge {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border: 1px solid #d7ddd7;
+  border-radius: 5px;
+  color: #6b7975;
+  background: #f4f3ec;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.wotStatement {
+  margin: 7px 0 0;
+  color: #46534f;
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* The chips flow inside the sentence rather than sitting in an actions row. */
+.wotStatement .evidenceFocusButton {
+  display: inline;
+  min-height: 0;
+  margin: 0 0 0 6px;
+  padding: 1px 5px;
+  font: 700 12px/1.2 inherit;
+  vertical-align: baseline;
+}
+.wotInlineFile {
+  display: inline;
+  margin: 0 0 0 6px;
+  padding: 1px 6px;
+  border: 1px solid #ddd8ce;
+  border-radius: 5px;
+  color: #5d6a66;
+  background: #f6f4ed;
+  font: 650 12px/1.3 ui-monospace, "SF Mono", Menlo, monospace;
+  white-space: nowrap;
+}
+.wotInlineFile[data-openable="true"] { cursor: pointer; }
+.wotInlineFile[data-openable="true"]:hover {
+  border-color: #9ebdb6;
+  background: #efeee5;
+  text-decoration: underline;
+}
+.wotInlineFile[data-placeholder="true"] { color: #8b968f; }
+
+/* ==== The board's own look ============================================ */
+/* The rules below refine the shared ones above for the board. They are scoped
+   under .wotBoard so they outrank the plain class rules they adjust. */
+
+/* Todo rows lead with the status mark; no heading, no ordinals. The mark is a
+   bare glyph rather than a filled tile, and there is no rule between rows: the
+   marks already start each line, so rules would only add noise. */
+.wotBoard .wotTodoButton {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 7px;
+}
+.wotBoard .baselineTodo li { border-bottom: 0; padding: 0; }
+.wotBoard .wotTodoBody strong i {
+  width: 15px;
+  display: inline-block;
+  margin-right: 8px;
+  border-radius: 0;
+  color: #8ea49e;
+  background: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: baseline;
+}
+.wotBoard .wotTodoBody strong { color: #1c2422; }
+.wotBoard .wotTodoBody > span { color: #79837f; }
+.wotBoard .baselineTodo li[data-status="in_progress"] .wotTodoBody strong i {
+  color: #b0761f;
+  background: none;
+}
+.wotBoard .baselineTodo li[data-status="claimed_done"] .wotTodoBody strong i {
+  color: #2c8477;
+  background: none;
+}
+.wotBoard .baselineTodo li[data-status="blocked"] .wotTodoBody strong i,
+.wotBoard .baselineTodo li[data-status="abandoned"] .wotTodoBody strong i {
+  color: #b75f68;
+  background: none;
+}
+.wotBoard .baselineTodo { padding-top: 8px; }
+
+/* Windows: no frame at all. Each is a two-column grid — a slim, borderless
+   light-green label rectangle rides sticky on the left while the window's
+   content scrolls past on the right. */
+.wotBoard .wotPeriodBody {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+}
+.wotBoard .wotPeriodBody > * { grid-column: 2; min-width: 0; }
+.wotBoard .wotPeriodHeading {
+  grid-column: 1;
+  grid-row: 1 / span 30;
+  position: sticky;
+  top: 8px;
+  align-self: start;
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #e7f2ee;
+}
+
+/* The window's story: plain prose whose result names jump to the cards. */
+.wotStory {
+  margin: 2px 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3d4a45;
+}
+.wotStoryLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: #2f5d54;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #9dbab4;
+  text-underline-offset: 2px;
+}
+/* Results green, reasoning blue — the same two families the cards use, so a
+   name in the prose already says which kind of thing it will open. Blue rather
+   than red: a judgement is not a failure, and red on a board that also shows
+   failed checks would say the wrong thing about it. */
+.wotStoryLink[data-kind="outcome"] { color: #2f5d54; text-decoration-color: #8fbdb2; }
+.wotStoryLink[data-kind="rationale"] { color: #2f5488; text-decoration-color: #a6bad8; }
+/* Carried over from an earlier window: the name greys out because it is
+   context rather than news, but its underline keeps the kind, so the reader
+   can still tell a result from a judgement without opening it. */
+.wotStoryLink[data-window="earlier"] { color: #7f8a85; }
+.wotStoryLink:hover { text-decoration-color: currentColor; }
+
+/* Compact cards: the story carries the reading; cards are the reference. */
+.wotBoard .wotCard { padding: 9px 13px 11px; border-radius: 10px; box-shadow: none; }
+.wotBoard .wotStatement { font-size: 13px; line-height: 1.5; margin-top: 5px; }
+.wotBoard .wotRationaleLine { font-size: 13px; }
+
+/* A stated result has nothing to open, so the card says so in the reader's
+   own reading line rather than in a badge they have to learn. */
+.wotClaimedNote {
+  margin: 5px 0 0;
+  color: #7a6a52;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* Connections written out as text: an arrow for the direction, a label, then
+   plain underlined names. One direction per row — sharing a row let "From" and
+   "Leads to" run together into a single phrase whenever both fitted. The label
+   column is a fixed width so the two rows start their names at the same place;
+   the arrow leads because direction is what the reader is scanning for. */
+.inlineProvenance {
+  margin: 8px 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 4px;
+}
+/* Full width so the fixed label column below can line the two rows up; the
+   controls beside them stay their own size. */
+.inlineProvenance p { width: 100%; }
+/* Flush with the statement above it: an inset would make the connections look
+   like a nested aside rather than the card's own last line. */
+.wotCard .inlineProvenance { margin: 6px 0 10px; }
+.inlineProvenance p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  column-gap: 10px;
+  align-items: baseline;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #46534e;
+}
+.inlineProvenance small,
+.inlineProvenanceLabel {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Slate, not the board's green: these two words label the row, and in the
+     card's own palette they read as more of its statement. */
+  color: #7b89a0;
+}
+/* The label is also the fold control, so it takes a button's affordances
+   without taking a button's chrome — the row must still read as a label. */
+.inlineProvenanceLabel {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.inlineProvenanceLabel:hover { color: #4d6076; text-decoration: underline; }
+.inlineProvenanceLabel:hover .provenanceArrow { color: #2f5d54; }
+.inlineProvenanceNames { display: block; }
+/* Sized and coloured to read as a direction mark rather than as punctuation. */
+.provenanceArrow {
+  margin-right: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: #4d6076;
+}
+.inlineProvenanceCounts .provenanceArrow { margin: 0 4px 0 0; }
+.inlineProvenanceLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-right: 10px;
+  font: inherit;
+  font-size: 13.5px;
+  color: #2f5d54;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #9dbab4;
+  text-underline-offset: 2px;
+}
+.inlineProvenanceLink:hover { text-decoration-color: #2f5d54; }
+.inlineProvenanceLink i {
+  font-style: normal;
+  font-size: 10px;
+  color: #9a5b1f;
+  margin-left: 3px;
+}
+.inlineProvenanceCounts {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: #4f6159;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.inlineProvenanceCounts:hover { color: #2f5d54; }
+.wotCard .inlineProvenanceCounts { margin: 5px 0 8px; display: inline-block; }
+
+/* The version panel: one bullet per version, delta text only. */
+.wotVersionList {
+  margin: 8px 14px 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #cdd8d3;
+}
+.wotVersionList ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.wotVersionList li {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3f4b46;
+}
+.wotVersionBadge {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+  margin-right: 7px;
+  padding: 0 5px;
+  border: 1px solid #9fc5bd;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #235f56;
+}
+.wotVersionList li[data-current="true"] .wotVersionBadge {
+  background: #2f6f63;
+  border-color: #2f6f63;
+  color: #fff;
+}
+.wotVersionDelta { color: #3f4b46; }
+.wotVersionConnections {
+  float: right;
+  background: none;
+  border: 0;
+  padding: 0 0 4px;
+  font: inherit;
+  font-size: 11.5px;
+  color: #62736e;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.wotVersionList .inlineProvenance { margin: 2px 0 2px 31px; }
+
+/* The story is the page; results are one-line bullets under it, and the full
+   card exists only while expanded. */
+.wotBullet {
+  display: flex;
+  align-items: flex-start;
+  padding: 3px 6px;
+  border-radius: 7px;
+}
+.wotBulletBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.wotBullet[data-selected="true"] { background: #eef6f2; }
+.wotBulletPreview {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 232px;
+  max-height: 152px;
+  margin: 0 0 2px 40px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #dbe6e1;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.wotBulletPreview:hover { border-color: #9dbab4; }
+.wotBulletPreview img { display: block; max-width: 100%; height: auto; }
+.wotBulletPreview table { font-size: 8px; line-height: 1.25; }
+.wotBulletPreview th,
+.wotBulletPreview td { font-size: 8px; padding: 1px 4px; }
+.wotBulletMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 3px 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.wotBulletMain:hover .wotBulletTitle { text-decoration: underline; text-decoration-color: #9dbab4; text-underline-offset: 2px; }
+.wotBulletText {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #55655f;
+}
+.wotBulletTitle {
+  font-weight: 650;
+  color: #21453c;
+}
+.wotBulletStatement::before { content: " — "; color: #93a8a1; }
+.wotBullet[data-kind="rationale"] .wotBulletTitle { color: #2b4a78; }
+.wotBoard .wotSlotRow { display: flex; flex-direction: column; gap: 2px; }
+.wotBoard .wotRationaleBox,
+.wotBoard .wotCardRow { margin-top: 6px; margin-bottom: 8px; }
+
+/* Expanded cards read at the original size again: the compact face moved
+   into the bullets, so the opened card is the readable reference. */
+.wotBoard .wotStatement { font-size: 15px; }
+.wotBoard .wotRationaleLine { font-size: 15px; }
+
+/* The window's story sits in its own box, the same frame the activity
+   summaries wear, so the prose reads as one block and the results below it
+   are plainly a separate list rather than a continuation of the sentence.
+   Two near-identical surfaces (cream on cream, both a hairline) would let the
+   story read as the first card, so the story is the board's only white plane
+   and wears the heavier frame; the cards keep the cream and lift off the page
+   instead, faintly enough not to compete with the prose. */
+.wotBoard .wotStory {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  border: 2px solid #ccd3cc;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.wotBoard .wotCard { box-shadow: 0 1px 5px rgb(55 64 60 / 8%); }
+
+/* Superseded results are named, not hidden: one running line of titles, each
+   with the jump to the version that replaced it. No statement and no version
+   tag — those belong to the newest version's card. */
+.wotSupersededLine {
+  margin: 4px 0 10px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  line-height: 2;
+  color: #6a7671;
+}
+.wotSupersededLabel {
+  margin-right: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #7d8a85;
+}
+.wotSupersededItem {
+  display: inline-block;
+  margin-right: 15px;
+  white-space: nowrap;
+}
+.wotSupersededTitle {
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #4d5b56;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #c2cec9;
+  text-underline-offset: 2px;
+}
+.wotSupersededTitle:hover { text-decoration-color: #4d5b56; }
+.wotSupersededLine .wotJumpLatest {
+  display: inline-block;
+  vertical-align: baseline;
+  font-size: 10.5px;
+  padding: 0 6px;
+}
+
+/* The opened rationale's own title line, matching the result card's header. */
+.wotRationaleHeader {
+  margin: 0 0 4px;
+}
+.wotRationaleHeader .cardTitle strong { color: #24406b; }
+
+/* A folded result still says it has a history, in the muted register of the
+   statement rather than the title's. */
+.wotBulletVersion {
+  margin-left: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #8a7a4f;
+  white-space: nowrap;
+}
+/* The entity code wears its line's colour: R lines are reasoning. */
+.wotBullet[data-kind="rationale"] .entityCode { color: #2b4a78; }
+.wotRationaleHeader .entityCode { color: #24406b; }
+
+/* The version block starts on the card's own left edge, so title, statement,
+   connections and versions all share one column. An extra inset would read as
+   a nested aside hanging off the card rather than part of it. */
+.wotBoard .wotVersionList { margin-left: 0; margin-right: 0; }
+.wotBoard .wotVersionDots { width: 100%; margin-left: 0; margin-right: 0; }
+
+/* One version's artifact per cell, oldest first, scrolling sideways when the
+   result has more versions than the card is wide. */
+.wotVersionPreviews {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0 2px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.wotVersionPreview {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: min(232px, 62cqw);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 7px 8px 8px;
+  border: 1px solid #dfe4de;
+  border-radius: 9px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+div.wotVersionPreview { cursor: default; }
+.wotVersionPreview:hover { border-color: #9fc5bd; }
+.wotVersionPreview[data-current="true"] { border-color: #9fc5bd; background: #f6fbf8; }
+.wotVersionPreviewCap {
+  align-self: flex-start;
+  min-width: 24px;
+  padding: 0 5px;
+  border: 1px solid #9fc5bd;
+  border-radius: 8px;
+  color: #235f56;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-align: center;
+}
+.wotVersionPreviewCap[data-current="true"] {
+  border-color: #2f6f63;
+  background: #2f6f63;
+  color: #fff;
+}
+/* The miniatures are for comparing shape and magnitude, not for reading every
+   row; a version that is taller than the others must not stretch the strip. */
+.wotVersionPreview > :not(.wotVersionPreviewCap) {
+  max-height: 168px;
+  overflow: hidden;
+}
+
+/* A filtered board is a list, not a chronology: no spine, no window dots, no
+   sticky name column — just this part's working objects in the order they were
+   made, running edge to edge. The windows are still separate sections, so the
+   run of them has to close up its per-window padding too. */
+.wotPeriodList[data-filtered="true"] { padding-left: 0; padding-top: 6px; }
+.wotPeriodList[data-filtered="true"]::before { display: none; }
+/* Windows are still separate sections; across a boundary the list should read
+   as one run, so they close up to the same rhythm the rows inside one have. */
+.wotPeriodList[data-filtered="true"] .wotPeriod { padding-bottom: 0; }
+.wotPeriodList[data-filtered="true"] .wotPeriod + .wotPeriod { padding-top: 2px; }
+.wotPeriodList[data-filtered="true"] .wotPeriod::before { display: none; }
+/* The name column collapses to nothing rather than the body becoming a block:
+   the grid's `minmax(0, 1fr)` track is what lets a long statement truncate to
+   one line, and in block layout it ran off the edge instead. */
+.wotBoard .wotPeriodList[data-filtered="true"] .wotPeriodBody {
+  grid-template-columns: 0 minmax(0, 1fr);
+  column-gap: 0;
+}
+
+/* The version number, on the one line that names the result. Amber, the same
+   register the version track uses, and a step below the title's size so it
+   reads as a tag on the name rather than part of it. */
+.cardTitleVersion {
+  flex: none;
+  color: #9a5b1f;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The kind label carries the colour, the title does not. A title tinted by
+   kind would compete with the label for the same job and leave the two kinds
+   reading as two typographic registers rather than one board. */
+.wotBoard .wotBullet[data-kind="outcome"] .entityCode,
+.wotBoard .wotCard[data-kind="outcome"] .entityCode {
+  color: #2f5d54;
+}
+.wotBoard .wotBullet[data-kind="rationale"] .entityCode,
+.wotBoard .wotCard[data-kind="rationale"] .entityCode,
+.wotBoard .wotRationaleHeader .entityCode {
+  color: #2b4a78;
+}
+.wotBoard .wotBulletTitle,
+.wotBoard .wotBullet[data-kind="rationale"] .wotBulletTitle,
+.wotBoard .wotCardHeader .cardTitle strong,
+.wotBoard .wotRationaleHeader .cardTitle strong {
+  color: #141a18;
+}
+
+/* The dotted version line is the version list's heading — a smaller line
+   under the statement, carrying the rule that separates the list from it. */
+.wotBoard .wotVersionDots {
+  display: flex;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: calc(100% - 28px);
+  margin: 10px 14px 0;
+  padding-top: 9px;
+  border-top: 1px dashed #cdd8d3;
+  border-radius: 0;
+  background: none;
+  font-size: 11px;
+}
+.wotBoard .wotVersionDots span { font-size: 11px; }
+.wotBoard .wotVersionDots + .wotVersionList {
+  margin-top: 0;
+  padding-top: 6px;
+  border-top: 0;
+}
+
+/* The window's name is also the way back to the top of its own account. */
+.wotPeriodJump {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #235f56;
+}
+.wotPeriodJump:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* The open tail's name is amber: its window has not closed yet. */
+.wotPeriod:last-child .wotPeriodJump { color: #96691f; }

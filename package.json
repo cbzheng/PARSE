@@ -1,0 +1,45 @@
+{
+  "name": "parse",
+  "version": "0.1.0",
+  "description": "PARSE: a progressive, task-semantic representation of long-horizon AI agent work.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "start": "vinext start",
+    "parse:run": "node scripts/run-storyline-workbench.mjs",
+    "parse:view": "node scripts/view-storyline-run.mjs",
+    "parse:live": "node scripts/run-live-storyline.mjs",
+    "parse:bridge": "node scripts/serve-storyline-stream.mjs",
+    "parse:replay": "node scripts/replay-storyline-curator.mjs",
+    "parse:export": "node scripts/export-storyline-recording.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern work",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "0.0.50",
+    "vite": "8.0.13"
+  }
+}

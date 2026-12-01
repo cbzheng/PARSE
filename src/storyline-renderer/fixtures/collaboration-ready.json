@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 6,
+  "designIterationId": "SLI-010",
+  "run": {
+    "id": "fixture-bike-demand-v4",
+    "status": "completed",
+    "throughCursor": 88,
+    "deliveryRevision": 18,
+    "snapshotHash": "sha256:fixture-bike-demand-v4",
+    "startedAt": "2026-07-29T01:00:00.000Z",
+    "updatedAt": "2026-07-29T01:12:00.000Z",
+    "finishedAt": "2026-07-29T01:12:00.000Z",
+    "curation": {
+      "mode": "full",
+      "state": "ready",
+      "acceptance": "passed"
+    }
+  },
+  "now": {
+    "observationId": "observation-88",
+    "cursor": 88,
+    "observedAt": "2026-07-29T01:12:00.000Z",
+    "summary": "The analytical webpage and reproducibility checks are complete.",
+    "kind": "run_state"
+  },
+  "intents": [
+    {
+      "id": "intent-1",
+      "summary": "Understand demand drivers",
+      "status": "active",
+      "createdAtCursor": 1,
+      "revisions": [{
+        "id": "intent-1:revision-1",
+        "ordinal": 1,
+        "kind": "established",
+        "summary": "Understand demand drivers",
+        "discoveredAtCursor": 1,
+        "sourceObservationIds": ["observation-1"]
+      }]
+    },
+    {
+      "id": "intent-2",
+      "summary": "Assess future demand",
+      "status": "active",
+      "createdAtCursor": 1,
+      "revisions": [{
+        "id": "intent-2:revision-1",
+        "ordinal": 1,
+        "kind": "established",
+        "summary": "Assess future demand",
+        "discoveredAtCursor": 1,
+        "sourceObservationIds": ["observation-1"]
+      }]
+    },
+    {
+      "id": "intent-3",
+      "summary": "Communicate useful results",
+      "status": "active",
+      "createdAtCursor": 1,
+      "revisions": [{
+        "id": "intent-3:revision-1",
+        "ordinal": 1,
+        "kind": "established",
+        "summary": "Communicate useful results",
+        "discoveredAtCursor": 1,
+        "sourceObservationIds": ["observation-1"]
+      }]
+    },
+    {
+      "id": "intent-4",
+      "summary": "Make work reproducible",
+      "status": "active",
+      "createdAtCursor": 1,
+      "revisions": [{
+        "id": "intent-4:revision-1",
+        "ordinal": 1,
+        "kind": "established",
+        "summary": "Make work reproducible",
+        "discoveredAtCursor": 1,
+        "sourceObservationIds": ["observation-1"]
+      }]
+    }
+  ],
+  "rationales": [
+    {
+      "id": "rationale-1",
+      "title": "Clock and workday structure",
+      "category": "insight",
+      "attribution": "corroborated",
+      "taskEffect": "Use time-by-workday features as the modeling anchor.",
+      "question": "Which recurring patterns should guide demand modeling?",
+      "scope": "Hourly and workday effects",
+      "discoveredAtCursor": 18,
+      "aliases": [],
+      "supersededBy": [],
+      "currentRevisionId": "rationale-1-revision-2",
+      "currentIntentIds": ["intent-1", "intent-2"],
+      "currentState": {
+        "status": "validated",
+        "contribution": "Commute peaks persist after coverage checks, so time-by-workday features should anchor the model.",
+        "category": "insight",
+        "attribution": "corroborated",
+        "summary": "Coverage checks preserve the two commute peaks.",
+        "taskEffect": "Use time-by-workday features as the modeling anchor."
+      },
+      "revisions": [
+        {
+          "id": "rationale-1-revision-1",
+          "rationaleId": "rationale-1",
+          "ordinal": 1,
+          "discoveredAtCursor": 18,
+          "contribution": "Demand is strongly hourly, so a global-average baseline would hide the main structure.",
+          "category": "insight",
+          "attribution": "curator_inferred",
+          "summary": "Demand follows a strong hourly cycle.",
+          "taskEffect": "Replace a global-average baseline with an hourly reference.",
+          "status": "evidenced",
+          "evidenceLinks": [{"atomId": "evidence-18", "relation": "supports", "reason": "Hourly summaries show a non-uniform cycle."}],
+          "intentIds": ["intent-1", "intent-2"]
+        },
+        {
+          "id": "rationale-1-revision-2",
+          "rationaleId": "rationale-1",
+          "ordinal": 2,
+          "discoveredAtCursor": 31,
+          "contribution": "Commute peaks persist after coverage checks, so time-by-workday features should anchor the model.",
+          "category": "insight",
+          "attribution": "corroborated",
+          "summary": "Coverage checks preserve the two commute peaks.",
+          "taskEffect": "Use time-by-workday features as the modeling anchor.",
+          "status": "validated",
+          "evidenceLinks": [{"atomId": "evidence-31", "relation": "verifies", "reason": "The repaired profile reproduces both commute peaks."}],
+          "intentIds": ["intent-1", "intent-2"]
+        }
+      ],
+      "revisionIds": ["rationale-1-revision-1", "rationale-1-revision-2"],
+      "attachmentIds": [],
+      "outcomeIds": ["outcome-1"]
+    },
+    {
+      "id": "rationale-2",
+      "title": "Leakage-safe evaluation",
+      "category": "decision",
+      "attribution": "corroborated",
+      "taskEffect": "Select models only with chronological holdouts.",
+      "question": "Which validation design gives a credible demand estimate?",
+      "scope": "Chronological holdout evaluation",
+      "discoveredAtCursor": 39,
+      "aliases": [],
+      "supersededBy": [],
+      "currentRevisionId": "rationale-2-revision-1",
+      "currentIntentIds": ["intent-2", "intent-4"],
+      "currentState": {
+        "status": "validated",
+        "contribution": "Random splits leak future conditions, so model choice must use chronological holdouts.",
+        "category": "decision",
+        "attribution": "corroborated",
+        "summary": "Random splits leak future conditions.",
+        "taskEffect": "Select models only with chronological holdouts."
+      },
+      "revisions": [{
+        "id": "rationale-2-revision-1",
+        "rationaleId": "rationale-2",
+        "ordinal": 1,
+        "discoveredAtCursor": 39,
+        "contribution": "Random splits leak future conditions, so model choice must use chronological holdouts.",
+        "category": "decision",
+        "attribution": "corroborated",
+        "summary": "Random splits leak future conditions.",
+        "taskEffect": "Select models only with chronological holdouts.",
+        "status": "validated",
+        "evidenceLinks": [{"atomId": "evidence-39", "relation": "verifies", "reason": "The split audit detected future-derived overlap."}],
+        "intentIds": ["intent-2", "intent-4"]
+      }],
+      "revisionIds": ["rationale-2-revision-1"],
+      "attachmentIds": [],
+      "outcomeIds": ["outcome-2"]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "outcome-1",
+      "title": "Demand-driver analysis",
+      "purpose": "Explain the recurring factors associated with bike demand.",
+      "kind": "pipeline",
+      "discoveredAtCursor": 45,
+      "currentRevisionId": "outcome-1-revision-2",
+      "status": "verified",
+      "revisions": [
+        {
+          "id": "outcome-1-revision-1",
+          "outcomeId": "outcome-1",
+          "ordinal": 1,
+          "discoveredAtCursor": 45,
+          "result": "A reproducible analysis now compares hourly, workday, seasonal, and weather demand patterns.",
+          "status": "materialized",
+          "representationIds": ["representation-pipeline-1"],
+          "resourceIds": [],
+          "evidenceLinks": [{"atomId": "evidence-45", "relation": "supports", "reason": "The analysis pipeline and retained summaries exist."}],
+          "intentIds": ["intent-1", "intent-4"]
+        },
+        {
+          "id": "outcome-1-revision-2",
+          "outcomeId": "outcome-1",
+          "ordinal": 2,
+          "discoveredAtCursor": 58,
+          "result": "The checked analysis confirms commute timing dominates weather while retaining important weather uncertainty.",
+          "status": "verified",
+          "representationIds": ["representation-plot-1"],
+          "resourceIds": [],
+          "evidenceLinks": [{"atomId": "evidence-58", "relation": "verifies", "reason": "The regenerated summaries and chart passed checks."}],
+          "intentIds": ["intent-1", "intent-3", "intent-4"]
+        }
+      ],
+      "resourceIds": [],
+      "representationIds": ["representation-pipeline-1", "representation-plot-1"],
+      "currentIntentIds": ["intent-1", "intent-3", "intent-4"],
+      "rationaleIds": ["rationale-1"]
+    },
+    {
+      "id": "outcome-2",
+      "title": "Demand forecast assessment",
+      "purpose": "Compare a time-aware baseline with a stronger model.",
+      "kind": "model",
+      "discoveredAtCursor": 68,
+      "currentRevisionId": "outcome-2-revision-1",
+      "status": "verified",
+      "revisions": [{
+        "id": "outcome-2-revision-1",
+        "outcomeId": "outcome-2",
+        "ordinal": 1,
+        "discoveredAtCursor": 68,
+        "result": "Chronological evaluation shows the tuned model reduces holdout MAE by 31% over the hourly baseline.",
+        "status": "verified",
+        "representationIds": ["representation-table-1"],
+        "resourceIds": [],
+        "evidenceLinks": [{"atomId": "evidence-68", "relation": "verifies", "reason": "The final holdout comparison completed successfully."}],
+        "intentIds": ["intent-2", "intent-3"]
+      }],
+      "resourceIds": [],
+      "representationIds": ["representation-table-1"],
+      "currentIntentIds": ["intent-2", "intent-3"],
+      "rationaleIds": ["rationale-2"]
+    },
+    {
+      "id": "outcome-3",
+      "title": "Bike-demand decision webpage",
+      "purpose": "Present findings, model evidence, limitations, and replay guidance.",
+      "kind": "webpage",
+      "discoveredAtCursor": 82,
+      "currentRevisionId": "outcome-3-revision-1",
+      "status": "verified",
+      "revisions": [{
+        "id": "outcome-3-revision-1",
+        "outcomeId": "outcome-3",
+        "ordinal": 1,
+        "discoveredAtCursor": 82,
+        "result": "A reviewable webpage presents demand drivers, forecast performance, limitations, and reproducibility guidance.",
+        "status": "verified",
+        "representationIds": ["representation-page-1"],
+        "resourceIds": [],
+        "evidenceLinks": [{"atomId": "evidence-82", "relation": "verifies", "reason": "The local report passed its browser check."}],
+        "intentIds": ["intent-1", "intent-2", "intent-3", "intent-4"]
+      }],
+      "resourceIds": [],
+      "representationIds": ["representation-page-1"],
+      "currentIntentIds": ["intent-1", "intent-2", "intent-3", "intent-4"],
+      "rationaleIds": []
+    }
+  ],
+  "moments": [
+    {"id": "rationale-1-revision-1", "kind": "rationale_revision", "discoveredAtCursor": 18, "summary": "Demand is strongly hourly, so a global-average baseline would hide the main structure.", "rationaleIds": ["rationale-1"], "outcomeIds": ["outcome-1"], "intentIds": ["intent-1", "intent-2"], "evidenceLinks": [{"atomId": "evidence-18", "relation": "supports", "reason": "Hourly summaries show a non-uniform cycle."}], "rationaleState": {"status": "evidenced", "contribution": "Demand is strongly hourly, so a global-average baseline would hide the main structure."}},
+    {"id": "rationale-1-revision-2", "kind": "rationale_revision", "discoveredAtCursor": 31, "summary": "Commute peaks persist after coverage checks, so time-by-workday features should anchor the model.", "rationaleIds": ["rationale-1"], "outcomeIds": ["outcome-1"], "intentIds": ["intent-1", "intent-2"], "evidenceLinks": [{"atomId": "evidence-31", "relation": "verifies", "reason": "The repaired profile reproduces both commute peaks."}], "rationaleState": {"status": "validated", "contribution": "Commute peaks persist after coverage checks, so time-by-workday features should anchor the model."}},
+    {"id": "rationale-2-revision-1", "kind": "rationale_revision", "discoveredAtCursor": 39, "summary": "Random splits leak future conditions, so model choice must use chronological holdouts.", "rationaleIds": ["rationale-2"], "outcomeIds": ["outcome-2"], "intentIds": ["intent-2", "intent-4"], "evidenceLinks": [{"atomId": "evidence-39", "relation": "verifies", "reason": "The split audit detected future-derived overlap."}], "rationaleState": {"status": "validated", "contribution": "Random splits leak future conditions, so model choice must use chronological holdouts."}},
+    {"id": "outcome-1-revision-1", "kind": "outcome_revision", "discoveredAtCursor": 45, "summary": "A reproducible analysis now compares hourly, workday, seasonal, and weather demand patterns.", "rationaleIds": ["rationale-1"], "outcomeIds": ["outcome-1"], "intentIds": ["intent-1", "intent-4"], "evidenceLinks": [{"atomId": "evidence-45", "relation": "supports", "reason": "The analysis pipeline and retained summaries exist."}], "outcomeState": {"status": "materialized", "result": "A reproducible analysis now compares hourly, workday, seasonal, and weather demand patterns."}, "representationIds": ["representation-pipeline-1"]},
+    {"id": "outcome-1-revision-2", "kind": "outcome_revision", "discoveredAtCursor": 58, "summary": "The checked analysis confirms commute timing dominates weather while retaining important weather uncertainty.", "rationaleIds": ["rationale-1"], "outcomeIds": ["outcome-1"], "intentIds": ["intent-1", "intent-3", "intent-4"], "evidenceLinks": [{"atomId": "evidence-58", "relation": "verifies", "reason": "The regenerated summaries and chart passed checks."}], "outcomeState": {"status": "verified", "result": "The checked analysis confirms commute timing dominates weather while retaining important weather uncertainty."}, "representationIds": ["representation-plot-1"]},
+    {"id": "outcome-2-revision-1", "kind": "outcome_revision", "discoveredAtCursor": 68, "summary": "Chronological evaluation shows the tuned model reduces holdout MAE by 31% over the hourly baseline.", "rationaleIds": ["rationale-2"], "outcomeIds": ["outcome-2"], "intentIds": ["intent-2", "intent-3"], "evidenceLinks": [{"atomId": "evidence-68", "relation": "verifies", "reason": "The final holdout comparison completed successfully."}], "outcomeState": {"status": "verified", "result": "Chronological evaluation shows the tuned model reduces holdout MAE by 31% over the hourly baseline."}, "representationIds": ["representation-table-1"]},
+    {"id": "outcome-3-revision-1", "kind": "outcome_revision", "discoveredAtCursor": 82, "summary": "A reviewable webpage presents demand drivers, forecast performance, limitations, and reproducibility guidance.", "rationaleIds": [], "outcomeIds": ["outcome-3"], "intentIds": ["intent-1", "intent-2", "intent-3", "intent-4"], "evidenceLinks": [{"atomId": "evidence-82", "relation": "verifies", "reason": "The local report passed its browser check."}], "outcomeState": {"status": "verified", "result": "A reviewable webpage presents demand drivers, forecast performance, limitations, and reproducibility guidance."}, "representationIds": ["representation-page-1"]}
+  ],
+  "relations": [
+    {"id": "relation-addresses-1", "kind": "addresses", "rationaleId": "rationale-1", "intentId": "intent-1", "discoveredAtCursor": 18, "reason": "The judgment guides demand-driver analysis."},
+    {"id": "relation-addresses-2", "kind": "addresses", "rationaleId": "rationale-2", "intentId": "intent-2", "discoveredAtCursor": 39, "reason": "The judgment guides credible forecasting."},
+    {"id": "relation-fulfills-1", "kind": "fulfills", "outcomeId": "outcome-1", "intentId": "intent-1", "discoveredAtCursor": 45, "reason": "The analysis explains demand drivers."},
+    {"id": "relation-fulfills-2", "kind": "fulfills", "outcomeId": "outcome-2", "intentId": "intent-2", "discoveredAtCursor": 68, "reason": "The comparison assesses future demand."},
+    {"id": "relation-fulfills-3", "kind": "fulfills", "outcomeId": "outcome-3", "intentId": "intent-3", "discoveredAtCursor": 82, "reason": "The webpage communicates the results."}
+  ],
+  "causalRelations": [
+    {"id": "causal-1", "kind": "rationale_shapes_outcome", "from": {"entityKind": "rationale", "entityId": "rationale-1", "revisionId": "rationale-1-revision-2"}, "to": {"entityKind": "outcome", "entityId": "outcome-1", "revisionId": "outcome-1-revision-1"}, "role": "insight", "summary": "The checked commute pattern selected the pipeline comparisons.", "discoveredAtCursor": 45, "evidenceLinks": [{"atomId": "evidence-45", "relation": "supports", "reason": "The pipeline implements the selected comparisons."}]},
+    {"id": "causal-2", "kind": "rationale_shapes_outcome", "from": {"entityKind": "rationale", "entityId": "rationale-2", "revisionId": "rationale-2-revision-1"}, "to": {"entityKind": "outcome", "entityId": "outcome-2", "revisionId": "outcome-2-revision-1"}, "role": "constraint", "summary": "The leakage judgment constrained the comparison to chronological evaluation.", "discoveredAtCursor": 68, "evidenceLinks": [{"atomId": "evidence-68", "relation": "verifies", "reason": "The final assessment uses chronological holdouts."}]},
+    {"id": "causal-3", "kind": "outcome_supports_outcome", "from": {"entityKind": "outcome", "entityId": "outcome-1", "revisionId": "outcome-1-revision-2"}, "to": {"entityKind": "outcome", "entityId": "outcome-3", "revisionId": "outcome-3-revision-1"}, "role": "composes", "summary": "The checked driver analysis is presented in the final webpage.", "discoveredAtCursor": 82, "evidenceLinks": [{"atomId": "evidence-82", "relation": "supports", "reason": "The webpage contains the retained analysis."}]},
+    {"id": "causal-4", "kind": "outcome_supports_outcome", "from": {"entityKind": "outcome", "entityId": "outcome-2", "revisionId": "outcome-2-revision-1"}, "to": {"entityKind": "outcome", "entityId": "outcome-3", "revisionId": "outcome-3-revision-1"}, "role": "composes", "summary": "The forecast assessment is presented in the final webpage.", "discoveredAtCursor": 82, "evidenceLinks": [{"atomId": "evidence-82", "relation": "supports", "reason": "The webpage contains the held-out comparison."}]}
+  ],
+  "lineage": [
+    {"id": "lineage-rationale-1", "entityKind": "rationale", "entityId": "rationale-1", "fromMomentId": "rationale-1-revision-1", "toMomentId": "rationale-1-revision-2"},
+    {"id": "lineage-outcome-1", "entityKind": "outcome", "entityId": "outcome-1", "fromMomentId": "outcome-1-revision-1", "toMomentId": "outcome-1-revision-2"}
+  ],
+  "evidenceIndex": {
+    "evidence-18": {"kind": "command_result", "cursor": 18, "summary": "Hourly demand summary completed.", "redacted": false, "truncated": false},
+    "evidence-31": {"kind": "test_result", "cursor": 31, "summary": "Coverage and profile checks completed.", "redacted": false, "truncated": false},
+    "evidence-39": {"kind": "test_result", "cursor": 39, "summary": "Split leakage audit completed.", "redacted": false, "truncated": false},
+    "evidence-45": {"kind": "file_diff", "cursor": 45, "summary": "Demand analysis pipeline changed.", "redacted": false, "truncated": false},
+    "evidence-58": {"kind": "test_result", "cursor": 58, "summary": "Driver analysis regeneration passed.", "redacted": false, "truncated": false},
+    "evidence-68": {"kind": "test_result", "cursor": 68, "summary": "Forecast evaluation completed.", "redacted": false, "truncated": false},
+    "evidence-82": {"kind": "build_result", "cursor": 82, "summary": "Analytical webpage browser check passed.", "redacted": false, "truncated": false}
+  },
+  "representationIndex": {
+    "representation-pipeline-1": {
+      "id": "representation-pipeline-1",
+      "outcomeId": "outcome-1",
+      "targetRevisionId": "outcome-1-revision-1",
+      "discoveredAtCursor": 45,
+      "role": "primary",
+      "title": "Demand analysis pipeline",
+      "evidenceAtomIds": ["evidence-45"],
+      "slotId": "pipeline-main",
+      "version": 1,
+      "kind": "pipeline",
+      "steps": [{"label": "Validate hourly data"}, {"label": "Compare demand patterns"}, {"label": "Check retained results"}]
+    },
+    "representation-plot-1": {
+      "id": "representation-plot-1",
+      "outcomeId": "outcome-1",
+      "targetRevisionId": "outcome-1-revision-2",
+      "discoveredAtCursor": 58,
+      "role": "primary",
+      "title": "Hourly demand profile",
+      "evidenceAtomIds": ["evidence-58"],
+      "slotId": "plot-hourly",
+      "version": 1,
+      "kind": "plot",
+      "chartType": "line",
+      "rows": [{"hour": 0, "rides": 44}, {"hour": 6, "rides": 112}, {"hour": 8, "rides": 386}, {"hour": 12, "rides": 241}, {"hour": 17, "rides": 423}, {"hour": 22, "rides": 88}],
+      "x": {"field": "hour", "type": "ordinal", "label": "Hour"},
+      "y": {"field": "rides", "type": "quantitative", "label": "Rides"},
+      "sourcePath": "output/hourly-demand.csv",
+      "totalRows": 24,
+      "truncated": true
+    },
+    "representation-table-1": {
+      "id": "representation-table-1",
+      "outcomeId": "outcome-2",
+      "targetRevisionId": "outcome-2-revision-1",
+      "discoveredAtCursor": 68,
+      "role": "primary",
+      "title": "Holdout comparison",
+      "evidenceAtomIds": ["evidence-68"],
+      "slotId": "table-models",
+      "version": 1,
+      "kind": "table",
+      "sourcePath": "output/model-comparison.csv",
+      "columns": ["model", "mae", "improvement"],
+      "rows": [["Hourly baseline", "62.4", "—"], ["Tuned model", "43.1", "31%"]],
+      "truncated": false,
+      "totalRows": 2,
+      "totalColumns": 3,
+      "omittedRows": 0,
+      "omittedColumns": 0,
+      "sampleStrategy": "bounded_semantic_columns"
+    },
+    "representation-page-1": {
+      "id": "representation-page-1",
+      "outcomeId": "outcome-3",
+      "targetRevisionId": "outcome-3-revision-1",
+      "discoveredAtCursor": 82,
+      "role": "primary",
+      "title": "Bike-demand decision webpage",
+      "evidenceAtomIds": ["evidence-82"],
+      "slotId": "page-main",
+      "version": 1,
+      "kind": "ui_surface",
+      "surfaceKind": "report",
+      "layout": "dashboard",
+      "regions": [{"label": "Executive findings", "kind": "text"}, {"label": "Demand patterns", "kind": "chart"}, {"label": "Model comparison", "kind": "table"}, {"label": "Limitations and replay", "kind": "text"}],
+      "interactions": ["Navigate report sections"]
+    }
+  },
+  "skeleton": {
+    "currentRevision": 4,
+    "revisions": [
+      {
+        "revision": 1,
+        "discoveredAtCursor": 3,
+        "reason": "Declare the expected analytical delivery before evidence arrives.",
+        "operation": {
+          "op": "initialize_skeleton",
+          "reason": "Declare the expected analytical delivery before evidence arrives.",
+          "slots": [
+            {"slotId": "drivers", "label": "Demand drivers", "purpose": "Explain recurring demand patterns and their uncertainty."},
+            {"slotId": "forecast", "label": "Forecast assessment", "purpose": "Evaluate whether future demand can be anticipated reliably."},
+            {"slotId": "delivery", "label": "Reviewable delivery", "purpose": "Package results and reproducibility evidence for review."}
+          ]
+        },
+        "slots": [
+          {"slotId": "drivers", "label": "Demand drivers", "purpose": "Explain recurring demand patterns and their uncertainty.", "status": "planned", "declaredAtCursor": 3, "updatedAtCursor": 3},
+          {"slotId": "forecast", "label": "Forecast assessment", "purpose": "Evaluate whether future demand can be anticipated reliably.", "status": "planned", "declaredAtCursor": 3, "updatedAtCursor": 3},
+          {"slotId": "delivery", "label": "Reviewable delivery", "purpose": "Package results and reproducibility evidence for review.", "status": "planned", "declaredAtCursor": 3, "updatedAtCursor": 3}
+        ]
+      },
+      {
+        "revision": 2,
+        "discoveredAtCursor": 18,
+        "reason": "Work began on demand-driver evidence.",
+        "operation": {"op": "mark_slot", "slotId": "drivers", "status": "in_progress", "note": "Profiling temporal and weather patterns."},
+        "slots": [
+          {"slotId": "drivers", "label": "Demand drivers", "purpose": "Explain recurring demand patterns and their uncertainty.", "status": "in_progress", "declaredAtCursor": 3, "updatedAtCursor": 18, "note": "Profiling temporal and weather patterns."},
+          {"slotId": "forecast", "label": "Forecast assessment", "purpose": "Evaluate whether future demand can be anticipated reliably.", "status": "planned", "declaredAtCursor": 3, "updatedAtCursor": 3},
+          {"slotId": "delivery", "label": "Reviewable delivery", "purpose": "Package results and reproducibility evidence for review.", "status": "planned", "declaredAtCursor": 3, "updatedAtCursor": 3}
+        ]
+      },
+      {
+        "revision": 3,
+        "discoveredAtCursor": 68,
+        "reason": "Driver evidence is complete and forecast evaluation is available.",
+        "operation": {"op": "mark_slot", "slotId": "forecast", "status": "claimed_done", "note": "Chronological benchmark and tuned comparison completed."},
+        "slots": [
+          {"slotId": "drivers", "label": "Demand drivers", "purpose": "Explain recurring demand patterns and their uncertainty.", "status": "claimed_done", "declaredAtCursor": 3, "updatedAtCursor": 58},
+          {"slotId": "forecast", "label": "Forecast assessment", "purpose": "Evaluate whether future demand can be anticipated reliably.", "status": "claimed_done", "declaredAtCursor": 3, "updatedAtCursor": 68, "note": "Chronological benchmark and tuned comparison completed."},
+          {"slotId": "delivery", "label": "Reviewable delivery", "purpose": "Package results and reproducibility evidence for review.", "status": "in_progress", "declaredAtCursor": 3, "updatedAtCursor": 68}
+        ]
+      },
+      {
+        "revision": 4,
+        "discoveredAtCursor": 82,
+        "reason": "The reviewable webpage and reproducibility package passed checks.",
+        "operation": {"op": "mark_slot", "slotId": "delivery", "status": "claimed_done", "note": "Browser validation completed."},
+        "slots": [
+          {"slotId": "drivers", "label": "Demand drivers", "purpose": "Explain recurring demand patterns and their uncertainty.", "status": "claimed_done", "declaredAtCursor": 3, "updatedAtCursor": 58},
+          {"slotId": "forecast", "label": "Forecast assessment", "purpose": "Evaluate whether future demand can be anticipated reliably.", "status": "claimed_done", "declaredAtCursor": 3, "updatedAtCursor": 68},
+          {"slotId": "delivery", "label": "Reviewable delivery", "purpose": "Package results and reproducibility evidence for review.", "status": "claimed_done", "declaredAtCursor": 3, "updatedAtCursor": 82, "note": "Browser validation completed."}
+        ]
+      }
+    ]
+  },
+  "diagnostics": [],
+  "workingAnswer": {
+    "skeletonRevision": 4,
+    "slots": [
+      {
+        "slotId": "drivers", "label": "Demand drivers", "purpose": "Explain recurring demand patterns and their uncertainty.",
+        "agentStatus": "claimed_done", "evidenceState": "evidenced", "intentIds": ["intent-1", "intent-3"],
+        "outcomes": [{"entityKind": "outcome", "entityId": "outcome-1", "revisionId": "outcome-1-revision-2"}],
+        "rationales": [{"entityKind": "rationale", "entityId": "rationale-1", "revisionId": "rationale-1-revision-2"}]
+      },
+      {
+        "slotId": "forecast", "label": "Forecast assessment", "purpose": "Evaluate whether future demand can be anticipated reliably.",
+        "agentStatus": "claimed_done", "evidenceState": "evidenced", "intentIds": ["intent-2", "intent-3"],
+        "outcomes": [{"entityKind": "outcome", "entityId": "outcome-2", "revisionId": "outcome-2-revision-1"}],
+        "rationales": [{"entityKind": "rationale", "entityId": "rationale-2", "revisionId": "rationale-2-revision-1"}]
+      },
+      {
+        "slotId": "delivery", "label": "Reviewable delivery", "purpose": "Package results and reproducibility evidence for review.",
+        "agentStatus": "claimed_done", "evidenceState": "evidenced", "intentIds": ["intent-3", "intent-4"],
+        "outcomes": [{"entityKind": "outcome", "entityId": "outcome-3", "revisionId": "outcome-3-revision-1"}],
+        "rationales": []
+      }
+    ],
+    "unattributed": [],
+    "coverage": [
+      {"intentId": "intent-1", "covered": true},
+      {"intentId": "intent-2", "covered": true},
+      {"intentId": "intent-3", "covered": true},
+      {"intentId": "intent-4", "covered": true}
+    ]
+  },
+  "operational": {
+    "pendingObservationCount": 0,
+    "lastEventAt": "2026-07-29T01:12:00.000Z",
+    "activeSlotIds": [],
+    "observedThroughCursor": 88,
+    "queuedObservationCount": 0,
+    "activityCount": 7,
+    "phase": "caught_up",
+    "phaseStartedAt": "2026-07-29T01:12:00.000Z",
+    "sourceState": "closed",
+    "lastSemanticUpdateAt": "2026-07-29T01:12:00.000Z",
+    "recentActivity": [
+      {"id": "activity-1", "cursor": 18, "observedAt": "2026-07-29T01:02:00.000Z", "kind": "command", "status": "completed", "summary": "Explored hourly demand structure."},
+      {"id": "activity-2", "cursor": 39, "observedAt": "2026-07-29T01:05:00.000Z", "kind": "test_result", "status": "completed", "summary": "Detected and repaired evaluation leakage."},
+      {"id": "activity-3", "cursor": 82, "observedAt": "2026-07-29T01:11:00.000Z", "kind": "build_result", "status": "completed", "summary": "Validated the local analytical webpage."}
+    ]
+  }
+}
