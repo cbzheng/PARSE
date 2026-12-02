@@ -25,7 +25,7 @@ Outcomes and Rationales created or revised in it. Opening a card shows its
 
 ## Quick start: open the example run
 
-You need Node.js 22.18 or newer.
+You need Node.js 22.18 or newer (with nvm, run `nvm use` in this folder).
 
 ```bash
 npm install
